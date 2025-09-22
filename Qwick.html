@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Collection System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Loader styles */
+        .loading-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            position: absolute;
+            width: 100%;
+        }
+
+        .loading-text {
+            font-size: 24px;
+            color: #fff;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* Spinner Animation */
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Pop-up styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .popup-content .company-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .popup-content .company-info img {
+            border-radius: 50%;
+            margin-right: 10px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .popup-content h3 {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+        }
+
+        .popup-content .rating {
+            font-size: 18px;
+            color: gold;
+        }
+
+        .review-content {
+            background-color: #fce4ec;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #333;
+            text-align: left;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        .powered-by {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .popup-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen with Animation -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading...</div>
+    </div>
+
+    <!-- Pop-Up for Review -->
+    <div class="popup" id="reviewPopup">
+        <div class="popup-content">
+            <!-- Company Info Section -->
+            <div class="company-info">
+                <img src="https://acharyaanuppandit.com/wp-content/uploads/2025/05/cropped-logoacharyaG-270x270.png" alt="Company Logo">
+                <div>
+                    <h3>Qwick - Legal Rent Agreement Services</h3>
+                    <div class="rating"><strong>5.0</strong>
+                        ★★★★★
+                    </div>
+                </div>
+            </div>
+            <!-- Review Content -->
+            <div class="review-content" id="reviewContent">
+                <!-- Review will be injected here dynamically -->
+                I got my rent agreement registration in Andheri done through Qwick Legal, and the service was excellent. The entire process was handled at my doorstep, right from biometric verification to final delivery of the document. They were very transparent about charges, and there were no hidden costs at all. Within just two days, I received my legally registered agreement. For anyone in Mumbai looking for a doorstep rent agreement service, this is the perfect solution. 😁
+            </div>
+            <button class="btn" onclick="copyAndContinue()">Copy Review & Continue</button>
+            <div class="powered-by">Powered by AI • Aldenaire Softsol</div>
+        </div>
+    </div>
+
+    <script>
+        // Step 1: Store 200 Reviews
+        const reviews = [
+            "I got my rent agreement registration in Andheri done through Qwick Legal, and the service was excellent. The entire process was handled at my doorstep, right from biometric verification to final delivery of the document. They were very transparent about charges, and there were no hidden costs at all. Within just two days, I received my legally registered agreement. For anyone in Mumbai looking for a doorstep rent agreement service, this is the perfect solution.",
+            "I tried their online rent agreement service in Bandra, and it was so convenient. The process was completely digital, and I didn’t have to visit the registrar office even once. Very professional and time-saving service.",
+            "I needed a quick rent agreement in Borivali, and Qwick Legal made it effortless. Their representative came on time, explained all the clauses clearly, and completed biometric verification at my home. I was really impressed with how fast they managed the entire process. They also assisted me with the police verification, which is usually a headache. The digital copy was delivered in 24 hours, and the hard copy followed the next day. Truly one of the most trusted rent agreement services in Mumbai.",
+            "When I shifted to Goregaon, I booked Qwick Legal for my rent agreement services in Goregaon. Their agent was punctual and polite, and he guided me on every small detail about the leave and license agreement. What I liked most was that everything was done from home — I didn’t have to step into any office. The pricing was also much more reasonable than what brokers usually ask for. I received both digital and physical copies of the agreement on time. Overall, it was a smooth and professional experience, and I’d recommend them to anyone in Goregaon.",
+            "Qwick Legal helped me with my police station rent agreement Dahisar, and it was handled very smoothly. The staff knew the exact process and completed it quickly without any confusion.",
+            "I used their service for a digital rent agreement in Malad, and the experience was great. The whole process was quick, transparent, and stress-free.",
+            "For my flat in Santacruz, I chose Qwick Legal’s rent agreement service Santacruz. The staff arrived on time, finished the verification in minutes, and delivered the registered agreement in just two days. Hassle-free experience!",
+            "Qwick Legal handled my online rental contract Jogeshwari, and I couldn’t have asked for a better service. Everything was done online — I submitted documents digitally, and the biometric verification was done at home. Their team was friendly and explained everything clearly. Within two days, I got my government-approved agreement. This saved me a lot of time and effort.",
+            "I tried Qwick Legal for rent agreement registration Kandivali, and I was very satisfied. The entire process was handled quickly, and I received my documents without delay. Affordable and professional.",
+            "I used their online rental registration Vile Parle service, and the process was flawless. The team was very responsive on WhatsApp and kept me updated at every step. The biometric verification was done at my workplace, which was very convenient. They also explained all the clauses of the agreement so I knew exactly what I was signing. The charges were fair, and I received both the e-copy and hard copy without delay. This is the best legal rental document service in Mumbai I’ve experienced so far.",
+            "I recently got my legal rent agreement in Bhandup done through Qwick Legal, and it was such a relief to find a service like this. Usually, dealing with rent agreements means standing in long queues at government offices, but here everything was digital and efficient. The representative came home for biometric verification, explained the process clearly, and within two days I had my agreement. Later, I also used them for a quick rental contract Ghatkopar, and it was just as smooth. My cousin used their rent registration service Powai and had a similar experience. Their services cover all of Mumbai, Navi Mumbai, and Thane, so they’re reliable no matter where you stay. I also appreciate that they’re government approved, which gives peace of mind. Truly, Qwick Legal is one of the best rent agreement service providers in Mumbai.",
+            "I used their rent agreement service Kurla, and the whole experience was stress-free. The team managed everything efficiently and delivered the registered document on time. I didn’t face any issues at all.",
+            "I had a fantastic experience with Qwick Legal when I shifted to Mulund. Their online rent agreement in Mulund service was super convenient. I submitted all the documents online, and the biometric verification was done at home. The team kept me updated throughout the process, and I received my agreement in less than two days. Later, a friend used their online rental registration Chembur, and he too was impressed with how fast and professional the service was. Another relative got their rent agreement service in Mankhurd done, and it was equally smooth. It feels like Qwick Legal has covered every part of Mumbai. The best part is that their process is government-approved, so there’s no stress about legality. For me, this is the most trusted rent agreement service in Mumbai.",
+            "I booked their rent registration Wadala service, and it was completed quickly without any complications. The team handled everything professionally and delivered my documents right on time. Highly reliable service.",
+            "For my flat in Bhuleshwar, I went with Qwick Legal’s online rent agreement Bhuleshwar service. The whole process was digital, and I didn’t have to take any leave from work. Their team was responsive, answered all my queries, and made sure the agreement was registered legally. They even delivered both the e-copy and hard copy on time. Compared to local agents, their pricing was very affordable, and the service quality was top-notch. I’ll definitely be using them again for future agreements.",
+            "I used their rent agreement service Byculla, and it was very convenient. The team explained all the clauses properly, did biometric verification at my home, and delivered the registered agreement within two days. Professional and efficient service overall.",
+            "When I moved to Dadar, I needed a quick rental registration Dadar, and Qwick Legal did a brilliant job. The entire process was arranged around my schedule, and I didn’t have to step out even once. The staff was friendly, punctual, and transparent about costs. Later, I also used them for a rent agreement registration Fort Mumbai, and it was equally smooth. They really do live up to their promise of providing fast and trusted rent agreement services in Mumbai.",
+            "I went to Qwick Legal for a rent agreement service Girgaon, and it was done quickly without any stress. They also handled my shop’s rent agreement Kalbadevi, and the experience was consistent. What I liked most is their attention to detail — they ensure every document is accurate before submission. The staff is polite, professional, and always available on WhatsApp for updates. Their doorstep service saved me hours of travel, and the charges were very reasonable compared to others. For anyone who wants a quick rent agreement online Mumbai, I’d definitely recommend Qwick Legal.",
+            "Qwick Legal handled my online rental contract Malabar Hill, and the process was very smooth. The biometric verification was done at home, and I received my agreement within two days. Reliable and efficient service.",
+            "I booked Qwick Legal for rent agreement registration Matunga, and I’m very satisfied with their service. Everything was handled online — document collection, draft preparation, and registration. Later, I used them again for a rent agreement service in Parel, and the experience was just as smooth. For my friend in Sion, they provided a quick rent agreement Sion service, and he was impressed too. Another cousin used their Navi Mumbai rent agreement service, and the doorstep option was a big help. Their reach is across Mumbai, Thane, and Navi Mumbai, and they always deliver consistently. I’ve also seen them handle fast rent agreement without visiting registrar office Mumbai, which is a huge advantage. Overall, Qwick Legal is not just affordable but also the most trusted rent agreement service provider in Mumbai.",
+            "I recently used Qwick Legal for my rent agreement service in Andheri Mumbai, and it was an excellent experience. The biometric verification was done at my home, and I received the registered agreement the very next day. Their doorstep service saved me a lot of time, and the charges were completely transparent. Definitely one of the best rent agreement service providers in Mumbai.",
+            "Qwick Legal helped me with an online rent agreement in Vashi, and the service was smooth from start to finish. Everything was done online, and the team guided me step by step. I didn’t have to visit any office, which was very convenient.",
+            "For my flat in Borivali, I chose Qwick Legal for a rent agreement in Borivali Mumbai, and it was the right decision. Their team was professional, came on time for biometric verification, and delivered the document within 48 hours. I also liked that they assisted with the police station formalities. A very reliable and quick rent agreement online Mumbai service.",
+            "I needed a Thane rent agreement registration, and Qwick Legal completed it without delays. The staff was polite, professional, and explained everything in detail. A really smooth process.",
+            "I shifted to Powai and booked their rent agreement registration Powai Mumbai service. From document collection to registration, everything was handled efficiently. The agent was knowledgeable and clarified every clause in the agreement. I had tried other agents before, but none matched this level of professionalism. The best part was that I didn’t need to take leave from work — everything was done at home. Highly recommend for anyone in Powai.",
+            "Qwick Legal provided me with an affordable rent agreement service for my apartment in Navi Mumbai. The team was professional and ensured everything was government-approved. I received the registered agreement without any hassle.",
+            "I used their rent agreement service in Ghatkopar, and it was a great experience. They completed everything digitally and saved me multiple visits to the registrar’s office. I’ll definitely use them again in the future.",
+            "For my office lease in Ghatkopar, I opted for their rent agreement in Ghatkopar service. The staff explained all the terms carefully and made sure the draft was accurate. The biometric verification was done at my office itself, which saved me time. Very professional team.",
+            "Qwick Legal handled my rent agreement in Malad Mumbai, and I was impressed with their speed. The entire process was completed in two days, and I didn’t face any trouble. Truly a fast rent agreement registration in Mumbai service.",
+            "I was looking for a reliable agency for my Navi Mumbai rent agreement service, and Qwick Legal exceeded expectations. The doorstep service was very convenient, and the team was polite throughout the process. Everything was done legally and on time.",
+            "I had a fantastic experience with Qwick Legal when I needed a quick rent agreement online Mumbai. Their team provided complete guidance, from preparing the documents to final registration. The biometric verification was done at my residence, and I got my registered copy within 48 hours. They also assisted me with updating my Aadhaar details, which was a huge help. Later, my cousin booked them for a Thane quick rent agreement service, and his experience was equally smooth. My colleague in Andheri used them for rent agreement service in Andheri Mumbai, and he too was very satisfied. The consistency in their service across different areas shows their professionalism. Qwick Legal truly makes instant rent agreement service in Mumbai a reality.",
+            "I went for their online leave and license agreement Mumbai service, and it was super convenient. The staff was helpful, and the document was delivered within 2 days. Highly recommended!",
+            "I shifted to Sion recently and booked their rent agreement Sion service. The whole process was stress-free, and I got my registered agreement without any delays. Later, my friend used their rent agreement service in Parel, and she also had a great experience. Another colleague did a rent agreement registration Matunga, and it was just as smooth. My uncle in Kalbadevi also tried them for rent agreement Kalbadevi, and he was equally impressed. It seems like they’ve covered almost every locality in Mumbai, Navi Mumbai, and Thane. Their process is government-approved, so there’s no tension about legality. What I liked most was that their charges were affordable and clearly explained upfront. Definitely the most trusted rent agreement service in Mumbai.",
+            "I needed a rent agreement near Vidyavihar, and Qwick Legal managed everything very smoothly. Their agent came on time, finished the biometric in minutes, and I got my document within 24 hours. Super convenient service.",
+            "Qwick Legal took care of my police station rent agreement Mumbai, and the process was surprisingly easy. They knew exactly what documents were required and handled the formalities quickly. The agreement was registered on time, and their charges were very reasonable compared to brokers.",
+            "I booked Qwick Legal for a digital rent agreement Maharashtra, and the service was excellent. The team was professional, kept me updated at every stage, and completed the registration in just two days. It’s rare to find such efficiency.",
+            "Qwick Legal helped me with a rent agreement service in Byculla, and I had no complaints. The staff was polite, explained everything clearly, and got my agreement registered within 48 hours. Reliable and affordable service.",
+            "When I moved to Chembur, I used their online rental registration Chembur service. It was such a relief to have everything done from home. Their team guided me on document requirements, handled the biometric process, and delivered the agreement digitally. Later, I also used them for a digital rent contract Govandi, and that too was smooth. They’re definitely the most affordable rent agreement service I’ve used.",
+            "I booked their rent registration Wadala service, and it was flawless. The team was professional, and I received my agreement within two days. Affordable and trustworthy service overall.",
+            "I tried Qwick Legal for my e-rent agreement service in Mumbai, and I’m very happy with the results. The team completed everything digitally, kept me updated on WhatsApp, and ensured the process was government-approved. Later, my cousin in Thane used their affordable online rent agreement registration in Thane, and he too was satisfied. Another friend booked their doorstep service for online rent agreement in Navi Mumbai, and the experience was equally smooth. It’s clear that Qwick Legal has built a reputation for being a quick legal rent agreement service provider in Mumbai, and I can confidently say they live up to it.",
+            // Add 200 reviews here (I am only using a few for the example)
+        ];
+
+        // Step 2: Function to randomize the review list and store it in local storage
+        function getUniqueReview() {
+            let storedReviews = JSON.parse(localStorage.getItem("reviews"));
+            if (!storedReviews || storedReviews.length === 0) {
+                storedReviews = [...reviews];
+                localStorage.setItem("reviews", JSON.stringify(storedReviews));
+            }
+
+            const randomIndex = Math.floor(Math.random() * storedReviews.length);
+            const selectedReview = storedReviews[randomIndex];
+            storedReviews.splice(randomIndex, 1); // Remove this review from the list
+
+            // Store updated reviews back in localStorage
+            localStorage.setItem("reviews", JSON.stringify(storedReviews));
+
+            return selectedReview;
+        }
+
+        // Step 3: Display Review Content
+        function displayReview() {
+            const reviewContent = getUniqueReview();
+            document.getElementById("reviewContent").innerText = reviewContent;
+        }
+
+        // Step 4: Show Pop-Up with Loading Screen
+        function showPopup() {
+            // Hide the loading screen
+            document.getElementById("loadingScreen").style.display = "none";
+            // Show the review popup
+            document.getElementById("reviewPopup").style.display = "flex";
+            // Display the review content
+            displayReview();
+        }
+
+        // Step 5: Copy the Review Content and Redirect to Google Review Page
+        function copyAndContinue() {
+            const reviewContent = document.getElementById("reviewContent").innerText;
+            navigator.clipboard.writeText(reviewContent).then(function() {
+                // Replace 'YOUR_BUSINESS_REVIEW_URL' with your actual review page URL
+                window.location.href = "https://g.page/r/CV4udy3VG4ymEBM/review";
+            });
+        }
+
+        // Step 6: Triggering Pop-Up After 2 Seconds to Simulate the Loading
+        setTimeout(showPopup, 2000); // Show popup after 2 seconds of loading
+    </script>
+
+</body>
+</html>
